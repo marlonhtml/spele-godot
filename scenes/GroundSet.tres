@@ -6,13 +6,41 @@
 [ext_resource type="Texture2D" uid="uid://cqdrgdevgmh6x" path="res://assets/TileMap/wildwest_level1 2/tiles/fog_mist_white.png" id="4_vpsbl"]
 [ext_resource type="Texture2D" uid="uid://c25hbg3ypsbg" path="res://assets/TileMap/wildwest_level1 2/tiles/fog_dust_sand.png" id="5_3ctjw"]
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_pm6r1"]
+vertices = PackedVector2Array(144, 144, -144, 144, -144, -144, 144, -144)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-144, -144, 144, -144, 144, 144, -144, 144)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_my1qe"]
+vertices = PackedVector2Array(144, 144, -144, 144, -144, -144, 144, -144)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-144, -144, 144, -144, 144, 144, -144, 144)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7j3aw"]
+vertices = PackedVector2Array(144, 144, -144, 144, -144, -144, 144, -144)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-144, -144, 144, -144, 144, 144, -144, 144)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vpsbl"]
+vertices = PackedVector2Array(144, 144, -144, 144, -144, -144, 144, -144)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-144, -144, 144, -144, 144, 144, -144, 144)])
+agent_radius = 0.0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xd1y1"]
 texture = ExtResource("1_pm6r1")
 texture_region_size = Vector2i(288, 288)
 0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_pm6r1")
 1:0/0 = 0
+1:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_my1qe")
 2:0/0 = 0
+2:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7j3aw")
 3:0/0 = 0
+3:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vpsbl")
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
@@ -97,6 +125,7 @@ texture_region_size = Vector2i(288, 288)
 [resource]
 tile_size = Vector2i(288, 288)
 physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_xd1y1")
 sources/5 = SubResource("TileSetAtlasSource_vt1sn")
 sources/6 = SubResource("TileSetAtlasSource_3c68k")
