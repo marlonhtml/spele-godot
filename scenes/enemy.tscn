@@ -189,7 +189,7 @@ speed = 700.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1095137859]
 sprite_frames = SubResource("SpriteFrames_pm6r1")
-animation = &"walk_pistol"
+animation = &"death_pistol"
 autoplay = "idle_pistol"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=632534517]
