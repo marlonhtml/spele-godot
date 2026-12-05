@@ -182,14 +182,30 @@ height = 88.0
 radius = 374.03342
 
 [node name="Enemy" type="CharacterBody2D" unique_id=2039024698]
+scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 7
+motion_mode = 1
 script = ExtResource("1_md0e3")
 speed = 700.0
+patrol_radius = 700.0
+patrol_wait_time = 1.5
+shoot_range = 800.0
+preferred_distance = 700.0
+min_distance = 500.0
+strafe_speed = 500.0
+retreat_speed = 700.0
+strafe_change_min = 0.4
+strafe_change_max = 1.2
+pause_chance = 0.25
+fire_cooldown = 0.7
+reaction_time = 0.5
+bullet_damage = 1
+aim_spread_deg = 3.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1095137859]
 sprite_frames = SubResource("SpriteFrames_pm6r1")
-animation = &"walk_pistol"
+animation = &"death_pistol"
 autoplay = "idle_pistol"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=632534517]
@@ -212,6 +228,10 @@ wait_time = 2.0
 one_shot = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1219713932]
+avoidance_enabled = true
+radius = 105.32
+neighbor_distance = 600.0
+max_speed = 700.0
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

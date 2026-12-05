@@ -1,0 +1,70 @@
+extends Node2D
+
+@export var enemy_scene: PackedScene
+@export var spawn_on_start: bool = true
+@export var respawn: bool = true
+@export var respawn_delay: float = 10.0
+@export var max_alive: int = 4
+@export var min_distance_from_player: float = 600.0
+@export var patrol_radius: float = 1200.0
+
+var alive: int = 0
+var spawn_points: Array[Marker2D] = []
+
+
+func _ready() -> void:
+	for child in get_children():
+		if child is Marker2D:
+			spawn_points.append(child)
+
+	if enemy_scene == null:
+		push_error("EnemySpawner: Enemy Scene is not assigned in the Inspector!")
+		return
+	if spawn_points.is_empty():
+		push_warning("EnemySpawner: add Marker2D children as spawn points")
+		return
+
+	if spawn_on_start:
+		for point in spawn_points:
+			if alive >= max_alive:
+				break
+			spawn_at(point)
+
+	if respawn:
+		var timer := Timer.new()
+		timer.wait_time = respawn_delay
+		timer.autostart = true
+		timer.timeout.connect(_on_respawn_timer_timeout)
+		add_child(timer)
+
+
+func _on_respawn_timer_timeout() -> void:
+	if alive >= max_alive:
+		return
+	var point := pick_spawn_point()
+	if point != null:
+		spawn_at(point)
+
+
+func pick_spawn_point() -> Marker2D:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var candidates: Array[Marker2D] = []
+	for point in spawn_points:
+		if player == null or point.global_position.distance_to(player.global_position) >= min_distance_from_player:
+			candidates.append(point)
+	if candidates.is_empty():
+		return null
+	return candidates.pick_random()
+
+
+func spawn_at(point: Marker2D) -> void:
+	var enemy = enemy_scene.instantiate()
+	enemy.position = point.position
+	enemy.patrol_radius = patrol_radius
+	enemy.died.connect(_on_enemy_died)
+	add_child(enemy)
+	alive += 1
+
+
+func _on_enemy_died() -> void:
+	alive -= 1
