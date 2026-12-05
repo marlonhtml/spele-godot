@@ -270,6 +270,11 @@ func die() -> void:
 	if area != null:
 		area.set_deferred("monitoring", false)
 
+	var corpses := get_tree().get_first_node_in_group("corpses")
+	if corpses != null:
+		reparent.call_deferred(corpses)
+	else:
+		get_parent().move_child.call_deferred(self, 0)
 	sprite.play("death_pistol")
 	died.emit()
 	print("Enemy died")
