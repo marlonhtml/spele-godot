@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://37j7wulgwk0h" path="res://scripts/bullet_manager.gd" id="7_u3awl"]
 [ext_resource type="Texture2D" uid="uid://byfmc5tlf8ge3" path="res://assets/TileMap/wildwest_level1 2/tiles/path_grass.png" id="7_u068y"]
 [ext_resource type="Texture2D" uid="uid://disid8r4t7wst" path="res://assets/TileMap/wildwest_level1 2/tiles/path_gravel.png" id="8_1ooyw"]
-[ext_resource type="PackedScene" uid="uid://dt6g03csrgfkv" path="res://scenes/bullet.tscn" id="8_2ku1j"]
 [ext_resource type="PackedScene" uid="uid://bwddwak082coq" path="res://scenes/healthbar/ui.tscn" id="8_bbk5w"]
 [ext_resource type="Texture2D" uid="uid://dbpwlrhh7l0y3" path="res://assets/TileMap/wildwest_level1 2/all_objects_atlas/all_objects_atlas.png" id="9_ai3nx"]
 [ext_resource type="PackedScene" uid="uid://cbd42osv8vrtq" path="res://scenes/prop.tscn" id="9_conm7"]
@@ -477,7 +476,6 @@ scale = Vector2(2, 2)
 
 [node name="BulletManager" type="Node2D" parent="." unique_id=372696312]
 script = ExtResource("7_u3awl")
-bullet_scene = ExtResource("8_2ku1j")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=931686394]
 navigation_polygon = SubResource("NavigationPolygon_woiyg")

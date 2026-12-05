@@ -4,7 +4,6 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var patrol_timer: Timer = $PatrolTimer
 
-# Пуля сравнивает team: пули с team "enemy" по врагам не бьют
 var team: String = "enemy"
 
 @export_group("Health")
@@ -19,15 +18,19 @@ var team: String = "enemy"
 @export_group("Fight")
 @export var shoot_range: float = 450.0        
 @export var preferred_distance: float = 250.0 
-@export var min_distance: float = 120.0      
+@export var min_distance: float = 120.0       
 @export var strafe_speed: float = 90.0        
+@export var retreat_speed: float = 140.0     
+@export var strafe_change_min: float = 0.5    
+@export var strafe_change_max: float = 1.5    
+@export_range(0.0, 1.0) var pause_chance: float = 0.2  
 @export var fire_cooldown: float = 0.8        
-@export var reaction_time: float = 0.4       
+@export var reaction_time: float = 0.4        
 @export var bullet_damage: int = 10
 @export var aim_spread_deg: float = 4.0      
+@export var moving_spread_mult: float = 2.0   
 @export var muzzle_offset: float = 30.0       
 @export var lose_time: float = 3.0            
-
 
 const SIGHT_MASK := (1 << 0) | (1 << 1) | (1 << 5)
 
@@ -46,6 +49,7 @@ var lost_timer := 0.0
 var last_known_pos: Vector2
 var strafe_dir := 1.0
 var strafe_timer := 0.0
+var bump_timer := 0.0
 
 
 func _ready() -> void:
@@ -56,6 +60,7 @@ func _ready() -> void:
 
 
 func actor_setup() -> void:
+	
 	await get_tree().physics_frame
 	bullet_manager = get_tree().get_first_node_in_group("bullet_manager")
 	if bullet_manager == null:
@@ -74,7 +79,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_animation()
-
 
 
 
@@ -110,6 +114,7 @@ func _on_patrol_timer_timeout() -> void:
 	choose_patrol_target()
 
 
+
 func start_attack(target: Node2D) -> void:
 	player = target as CharacterBody2D
 	current_state = State.ATTACK
@@ -141,6 +146,7 @@ func attack(delta: float) -> void:
 			lose_player()
 			return
 
+
 	if not can_see:
 		chase(delta, last_known_pos)
 	elif distance > preferred_distance:
@@ -153,7 +159,7 @@ func attack(delta: float) -> void:
 	if can_see and distance <= shoot_range:
 		sprite.rotation = dir_to_player.angle()   
 		if fire_timer <= 0.0:
-			fire_timer = fire_cooldown
+			fire_timer = fire_cooldown * randf_range(0.7, 1.3)
 			shoot(dir_to_player)
 
 
@@ -166,21 +172,29 @@ func chase(delta: float, target: Vector2) -> void:
 
 
 func strafe(delta: float, dir_to_player: Vector2, distance: float) -> void:
-	
+
 	strafe_timer -= delta
 	if strafe_timer <= 0.0:
-		strafe_timer = randf_range(0.8, 2.0)
-		strafe_dir = 1.0 if randf() < 0.5 else -1.0
+		strafe_timer = randf_range(strafe_change_min, strafe_change_max)
+		if randf() < pause_chance:
+			strafe_dir = 0.0
+		else:
+			strafe_dir = 1.0 if randf() < 0.5 else -1.0
 
+	bump_timer -= delta
+	if get_slide_collision_count() > 0 and bump_timer <= 0.0:
+		bump_timer = 0.3
+		strafe_dir = -strafe_dir if strafe_dir != 0.0 else (1.0 if randf() < 0.5 else -1.0)
 
-	if get_slide_collision_count() > 0:
-		strafe_dir = -strafe_dir
+	var side := dir_to_player.orthogonal() * strafe_dir * strafe_speed
 
-	var move_dir := dir_to_player.orthogonal() * strafe_dir
+	var back := Vector2.ZERO
 	if distance < min_distance:
-		move_dir -= dir_to_player
-	velocity = move_dir.normalized() * strafe_speed
-	repath_timer = 0.0   
+		var closeness := 1.0 - distance / min_distance
+		back = -dir_to_player * lerpf(retreat_speed * 0.5, retreat_speed, closeness)
+
+	velocity = side + back
+	repath_timer = 0.0  
 
 
 func lose_player() -> void:
@@ -199,7 +213,10 @@ func lose_player() -> void:
 func shoot(dir: Vector2) -> void:
 	if bullet_manager == null:
 		return
-	dir = dir.rotated(deg_to_rad(randf_range(-aim_spread_deg, aim_spread_deg)))
+	var spread := aim_spread_deg
+	if velocity.length() > 10.0:
+		spread *= moving_spread_mult 
+	dir = dir.rotated(deg_to_rad(randf_range(-spread, spread)))
 	bullet_manager.spawn_bullet(global_position + dir * muzzle_offset, dir, team, bullet_damage)
 
 
@@ -208,8 +225,6 @@ func has_line_of_sight(target: Node2D) -> bool:
 		global_position, target.global_position, SIGHT_MASK, [get_rid()])
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty() and hit.collider == target
-
-
 
 func take_damage(damage: int) -> void:
 	if current_state == State.DEAD:
@@ -242,7 +257,6 @@ func die() -> void:
 
 	sprite.play("death_pistol")
 	print("Enemy died")
-
 
 
 func move_along_path() -> void:
