@@ -9,36 +9,38 @@ var team: String = "enemy"
 @export_group("Health")
 @export var hp: int = 30
 
-@export_group("Move")
+@export_group("Movement")
 @export var speed: float = 150.0
 @export var patrol_radius: float = 200.0
 @export var patrol_wait_time: float = 2.0
-@export var repath_interval: float = 0.25   
+@export var repath_interval: float = 0.25
 
-@export_group("Fight")
-@export var shoot_range: float = 450.0        
-@export var preferred_distance: float = 250.0 
-@export var min_distance: float = 120.0       
-@export var strafe_speed: float = 90.0        
-@export var retreat_speed: float = 140.0     
-@export var strafe_change_min: float = 0.5    
-@export var strafe_change_max: float = 1.5    
-@export_range(0.0, 1.0) var pause_chance: float = 0.2  
-@export var fire_cooldown: float = 0.8        
-@export var reaction_time: float = 0.4        
+@export_group("Combat")
+@export var shoot_range: float = 450.0
+@export var preferred_distance: float = 250.0
+@export var min_distance: float = 120.0
+@export var strafe_speed: float = 90.0
+@export var retreat_speed: float = 140.0
+@export var strafe_change_min: float = 0.5
+@export var strafe_change_max: float = 1.5
+@export_range(0.0, 1.0) var pause_chance: float = 0.2
+@export var fire_cooldown: float = 0.8
+@export var reaction_time: float = 0.4
 @export var bullet_damage: int = 10
-@export var aim_spread_deg: float = 4.0      
-@export var moving_spread_mult: float = 2.0   
-@export var muzzle_offset: float = 30.0       
-@export var lose_time: float = 3.0            
+@export var aim_spread_deg: float = 4.0
+@export var moving_spread_mult: float = 2.0
+@export var muzzle_offset: float = 30.0
+@export var lose_time: float = 3.0
+@export var sight_range: float = 700.0
+@export var chase_speed_mult: float = 0.85
 
 const SIGHT_MASK := (1 << 0) | (1 << 1) | (1 << 5)
 
 enum State { PATROL, ATTACK, DEAD }
 var current_state: State = State.PATROL
 
-var player: CharacterBody2D = null      
-var player_in_area: Node2D = null       
+var player: CharacterBody2D = null
+var player_in_area: Node2D = null
 var bullet_manager: Node = null
 
 var patrol_center: Vector2
@@ -60,11 +62,13 @@ func _ready() -> void:
 
 
 func actor_setup() -> void:
-	
+	var map := navigation_agent.get_navigation_map()
 	await get_tree().physics_frame
+	while NavigationServer2D.map_get_iteration_id(map) == 0:
+		await get_tree().physics_frame
 	bullet_manager = get_tree().get_first_node_in_group("bullet_manager")
 	if bullet_manager == null:
-		push_warning("Enemy: не найден BulletManager (группа bullet_manager)")
+		push_warning("Enemy: BulletManager not found (group bullet_manager)")
 	choose_patrol_target()
 	set_physics_process(true)
 	print("Enemy spawned")
@@ -79,7 +83,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_animation()
-
 
 
 func choose_patrol_target() -> void:
@@ -114,7 +117,6 @@ func _on_patrol_timer_timeout() -> void:
 	choose_patrol_target()
 
 
-
 func start_attack(target: Node2D) -> void:
 	player = target as CharacterBody2D
 	current_state = State.ATTACK
@@ -146,7 +148,6 @@ func attack(delta: float) -> void:
 			lose_player()
 			return
 
-
 	if not can_see:
 		chase(delta, last_known_pos)
 	elif distance > preferred_distance:
@@ -154,10 +155,9 @@ func attack(delta: float) -> void:
 	else:
 		strafe(delta, dir_to_player, distance)
 
-
 	fire_timer -= delta
 	if can_see and distance <= shoot_range:
-		sprite.rotation = dir_to_player.angle()   
+		sprite.rotation = dir_to_player.angle()
 		if fire_timer <= 0.0:
 			fire_timer = fire_cooldown * randf_range(0.7, 1.3)
 			shoot(dir_to_player)
@@ -169,10 +169,10 @@ func chase(delta: float, target: Vector2) -> void:
 		repath_timer = repath_interval
 		navigation_agent.target_position = target
 	move_along_path()
+	velocity *= chase_speed_mult
 
 
 func strafe(delta: float, dir_to_player: Vector2, distance: float) -> void:
-
 	strafe_timer -= delta
 	if strafe_timer <= 0.0:
 		strafe_timer = randf_range(strafe_change_min, strafe_change_max)
@@ -194,7 +194,7 @@ func strafe(delta: float, dir_to_player: Vector2, distance: float) -> void:
 		back = -dir_to_player * lerpf(retreat_speed * 0.5, retreat_speed, closeness)
 
 	velocity = side + back
-	repath_timer = 0.0  
+	repath_timer = 0.0
 
 
 func lose_player() -> void:
@@ -205,7 +205,6 @@ func lose_player() -> void:
 	if player_died:
 		choose_patrol_target()
 	else:
-
 		navigation_agent.target_position = last_known_pos
 	print("Player lost!")
 
@@ -215,16 +214,19 @@ func shoot(dir: Vector2) -> void:
 		return
 	var spread := aim_spread_deg
 	if velocity.length() > 10.0:
-		spread *= moving_spread_mult 
+		spread *= moving_spread_mult
 	dir = dir.rotated(deg_to_rad(randf_range(-spread, spread)))
 	bullet_manager.spawn_bullet(global_position + dir * muzzle_offset, dir, team, bullet_damage)
 
 
 func has_line_of_sight(target: Node2D) -> bool:
+	if global_position.distance_to(target.global_position) > sight_range:
+		return false
 	var query := PhysicsRayQueryParameters2D.create(
 		global_position, target.global_position, SIGHT_MASK, [get_rid()])
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty() and hit.collider == target
+
 
 func take_damage(damage: int) -> void:
 	if current_state == State.DEAD:
@@ -246,7 +248,6 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	patrol_timer.stop()
 	set_physics_process(false)
-
 
 	for child in get_children():
 		if child is CollisionShape2D or child is CollisionPolygon2D:
