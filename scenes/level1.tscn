@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cbd42osv8vrtq" path="res://scenes/prop.tscn" id="9_conm7"]
 [ext_resource type="PackedScene" uid="uid://dl14pvedtad7b" path="res://scenes/PistolPickup.tscn" id="12_2ku1j"]
 [ext_resource type="PackedScene" uid="uid://bj5r5qtqdpqrs" path="res://scenes/enemy.tscn" id="14_3w4mx"]
+[ext_resource type="Script" uid="uid://b81ldhsmn0vai" path="res://scripts/enemy_spawner.gd" id="14_u068y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ooyw"]
 texture = ExtResource("3_jvkml")
@@ -471,9 +472,15 @@ tile_set = SubResource("TileSet_tamin")
 position = Vector2(215, 235)
 speed = 700.0
 
-[node name="Enemy" parent="." unique_id=2039024698 instance=ExtResource("14_3w4mx")]
-position = Vector2(1492, 0)
-scale = Vector2(2, 2)
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1038805852]
+script = ExtResource("14_u068y")
+enemy_scene = ExtResource("14_3w4mx")
+
+[node name="Marker2D" type="Marker2D" parent="EnemySpawner" unique_id=1077881195]
+position = Vector2(4049, 2653)
+
+[node name="Marker2D2" type="Marker2D" parent="EnemySpawner" unique_id=1126585471]
+position = Vector2(3853, -2492)
 
 [node name="BulletManager" type="Node2D" parent="." unique_id=372696312]
 script = ExtResource("7_u3awl")

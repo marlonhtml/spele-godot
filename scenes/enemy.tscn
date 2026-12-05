@@ -182,8 +182,10 @@ height = 88.0
 radius = 374.03342
 
 [node name="Enemy" type="CharacterBody2D" unique_id=2039024698]
+scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 7
+motion_mode = 1
 script = ExtResource("1_md0e3")
 speed = 700.0
 patrol_radius = 1200.0
@@ -225,6 +227,10 @@ wait_time = 2.0
 one_shot = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1219713932]
+avoidance_enabled = true
+radius = 105.32
+neighbor_distance = 600.0
+max_speed = 700.0
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

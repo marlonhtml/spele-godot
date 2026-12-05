@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal died
+
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var patrol_timer: Timer = $PatrolTimer
@@ -57,6 +59,7 @@ var bump_timer := 0.0
 func _ready() -> void:
 	patrol_center = global_position
 	patrol_timer.one_shot = true
+	navigation_agent.velocity_computed.connect(_on_velocity_computed)
 	set_physics_process(false)
 	actor_setup.call_deferred()
 
@@ -81,6 +84,16 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			attack(delta)
 
+	if navigation_agent.avoidance_enabled:
+		navigation_agent.velocity = velocity
+	else:
+		_on_velocity_computed(velocity)
+
+
+func _on_velocity_computed(safe_velocity: Vector2) -> void:
+	if current_state == State.DEAD:
+		return
+	velocity = safe_velocity
 	move_and_slide()
 	update_animation()
 
@@ -248,6 +261,7 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	patrol_timer.stop()
 	set_physics_process(false)
+	navigation_agent.avoidance_enabled = false
 
 	for child in get_children():
 		if child is CollisionShape2D or child is CollisionPolygon2D:
@@ -257,6 +271,7 @@ func die() -> void:
 		area.set_deferred("monitoring", false)
 
 	sprite.play("death_pistol")
+	died.emit()
 	print("Enemy died")
 
 
