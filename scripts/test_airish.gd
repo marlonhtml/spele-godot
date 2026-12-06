@@ -111,6 +111,9 @@ func death_anim():
 	$Legs.modulate.a = 0
 	$Corpse.global_rotation = $UpperBody.global_rotation - 90
 	$Corpse/AnimDeath.play("Death")
+	var game_over = preload("res://scenes/game_over.tscn").instantiate()
+	get_tree().current_scene.add_child(game_over)
+	get_tree().paused = true
 
 func take_damage(damage:int):
 	if is_dead:
