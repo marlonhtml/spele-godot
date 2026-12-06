@@ -8,6 +8,8 @@ extends Node2D
 @export var min_distance_from_player: float = 600.0
 @export var patrol_radius: float = 1200.0
 
+var rng = RandomNumberGenerator.new()
+
 var alive: int = 0
 var spawn_points: Array[Marker2D] = []
 
@@ -62,7 +64,41 @@ func spawn_at(point: Marker2D) -> void:
 	enemy.position = point.position
 	enemy.patrol_radius = patrol_radius
 	enemy.died.connect(_on_enemy_died)
+	enemy.anim_torso = "Enemy1"
+	match randi_range(0, 5):
+		1:
+			enemy.anim_torso = "Enemy1"
+		2:
+			enemy.anim_torso = "Enemy2"
+		3:
+			enemy.anim_torso = "Fancy1"
+		4:
+			enemy.anim_torso = "Green1"
+		5:
+			enemy.anim_torso = "Rags1"
+	match randi_range(0, 4):
+		1:
+			enemy.anim_hair = "Balding1"
+		2:
+			enemy.anim_torso = "Blonde1"
+		3:
+			enemy.anim_torso = "Blonde2"
+		4:
+			enemy.anim_torso = "Orange1"
+	enemy.anim_hat = "default"
+	match randi_range(0, 8):
+		1:
+			enemy.anim_hat = "Cowboy"
+		2:
+			enemy.anim_hat = "Straw"
+		3:
+			enemy.anim_hat = "White"
+		4:
+			enemy.anim_hat= "Tophat"
+	enemy.update_looks()
+
 	add_child(enemy)
+
 	alive += 1
 
 

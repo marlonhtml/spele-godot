@@ -487,6 +487,15 @@ position = Vector2(3853, -2492)
 
 [node name="TestAirish" parent="." unique_id=682131934 instance=ExtResource("7_bbk5w")]
 position = Vector2(215, 235)
+head_color = Color(0.84206146, 0.817931, 0.56002575, 1)
+left_arm_color = Color(0.29, 0.29, 0.29, 1)
+left_hand_color = Color(0.84313726, 0.81960785, 0.56078434, 1)
+right_arm_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+right_hand_color = Color(0.84313726, 0.81960785, 0.56078434, 1)
+leg_color = Color(0.02363268, 0.023632707, 0, 1)
+anim_torso = "Irish"
+anim_hair = "Blonde1"
+anim_hat = "Irish"
 speed = 700.0
 
 [node name="BulletManager" type="Node2D" parent="." unique_id=372696312]
@@ -515,3 +524,4 @@ rotation = 0.6598577
 scale = Vector2(0.4, 0.4)
 
 [connection signal="shoot" from="TestAirish" to="BulletManager" method="_on_test_airish_shoot"]
+[connection signal="ready" from="Camera2D" to="Camera2D" method="_on_ready"]

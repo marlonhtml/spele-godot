@@ -1,10 +1,27 @@
 extends CharacterBody2D
 
 signal died
+var rng = RandomNumberGenerator.new()
+
+@export var head_color = Color(1, 1, 1)
+@export var left_arm_color = Color(1, 1, 1)
+@export var left_hand_color = Color(1, 1, 1)
+@export var right_arm_color = Color(1, 1, 1)
+@export var right_hand_color = Color(1, 1, 1)
+@export var leg_color = Color(1, 1, 1)
+
+@onready var gun_left = $UpperBody/LeftArm/LeftHand/Gun
+@onready var gun_right = $UpperBody/RightArm/RightHand/Gun
+
+@export var anim_torso = "default"
+@export var anim_head = "default"
+@export var anim_hair = "default"
+@export var anim_hat = "default"
 
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var patrol_timer: Timer = $PatrolTimer
+
+@onready var upper_body = $UpperBody
 
 var team: String = "enemy"
 
@@ -57,11 +74,36 @@ var bump_timer := 0.0
 
 
 func _ready() -> void:
+	$UpperBody/Head.self_modulate = head_color
+	$UpperBody/RightArm.self_modulate = right_arm_color
+	$UpperBody/RightArm/RightHand.self_modulate = right_hand_color
+	$UpperBody/LeftArm.self_modulate = left_arm_color
+	$UpperBody/LeftArm/LeftHand.self_modulate = left_hand_color
+	$Legs.self_modulate = leg_color
+	
+	$UpperBody/Torso.play(anim_torso)
+	$UpperBody/Head.play(anim_head)
+	$UpperBody/Head/Hair.play(anim_hair)
+	$UpperBody/Head/Hat.play(anim_hat)
+	
 	patrol_center = global_position
 	patrol_timer.one_shot = true
 	navigation_agent.velocity_computed.connect(_on_velocity_computed)
 	set_physics_process(false)
 	actor_setup.call_deferred()
+	
+func update_looks():
+	$UpperBody/Head.self_modulate = head_color
+	$UpperBody/RightArm.self_modulate = right_arm_color
+	$UpperBody/RightArm/RightHand.self_modulate = right_hand_color
+	$UpperBody/LeftArm.self_modulate = left_arm_color
+	$UpperBody/LeftArm/LeftHand.self_modulate = left_hand_color
+	$Legs.self_modulate = leg_color
+	
+	$UpperBody/Torso.play(anim_torso)
+	$UpperBody/Head.play(anim_head)
+	$UpperBody/Head/Hair.play(anim_hair)
+	$UpperBody/Head/Hat.play(anim_hat)
 
 
 func actor_setup() -> void:
@@ -142,6 +184,14 @@ func start_attack(target: Node2D) -> void:
 	print("Player detected!")
 
 
+func death_anim():
+	$Corpse.play("Dead")
+	$Corpse.frame = rng.randi_range(0, 17)
+	$UpperBody.modulate.a = 0
+	$Legs.modulate.a = 0
+	$Corpse.global_rotation = $UpperBody.global_rotation - 90
+	$Corpse/AnimDeath.play("Death")
+
 func attack(delta: float) -> void:
 	if not is_instance_valid(player) or player.get("is_dead"):
 		lose_player()
@@ -170,7 +220,9 @@ func attack(delta: float) -> void:
 
 	fire_timer -= delta
 	if can_see and distance <= shoot_range:
-		sprite.rotation = dir_to_player.angle()
+		upper_body.rotation = dir_to_player.angle()
+		upper_body.get_node("LeftArm").global_rotation = dir_to_player.angle()
+		upper_body.get_node("RightArm").global_rotation = dir_to_player.angle()
 		if fire_timer <= 0.0:
 			fire_timer = fire_cooldown * randf_range(0.7, 1.3)
 			shoot(dir_to_player)
@@ -275,7 +327,7 @@ func die() -> void:
 		reparent.call_deferred(corpses)
 	else:
 		get_parent().move_child.call_deferred(self, 0)
-	sprite.play("death_pistol")
+	death_anim()
 	died.emit()
 	print("Enemy died")
 
@@ -288,14 +340,12 @@ func move_along_path() -> void:
 	var next_position := navigation_agent.get_next_path_position()
 	var direction := global_position.direction_to(next_position)
 	velocity = direction * speed
-	sprite.rotation = direction.angle()
+	upper_body.rotation = direction.angle()
 
 
 func update_animation() -> void:
-	if velocity.length() > 0.0:
-		sprite.play("walk_pistol")
-	else:
-		sprite.play("idle_pistol")
+	## WALK ANIM HERE
+	pass
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:

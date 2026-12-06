@@ -12,7 +12,8 @@ const LAYER_PROPS := 1 << 5
 
 func _ready() -> void:
 	add_to_group("bullet_manager")
-	get_parent().get_node("TestAirish").shoot.connect(_on_player_shoot)
+	get_parent().get_node("TestAirish").gun_left.shoot.connect(_on_player_shoot)
+	get_parent().get_node("TestAirish").gun_right.shoot.connect(_on_player_shoot)
 
 
 func _on_player_shoot(bullet_position, bullet_direction):

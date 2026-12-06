@@ -1,6 +1,6 @@
 extends Area2D
 
-var speed : int = 2500
+var speed : int = 3500
 var direction : Vector2
 var damage : int = 10
 var team : String = "player"

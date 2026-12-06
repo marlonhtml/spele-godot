@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cmeaeh8gjkp34"]
+
+[ext_resource type="Texture2D" uid="uid://b4xaft7boyky8" path="res://assets/charactersprites/CowboyGuns.png" id="1_og67c"]
+[ext_resource type="Texture2D" uid="uid://sdkad7cgg2u5" path="res://assets/charactersprites/CowboyGuy(2).png" id="2_gp1hk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd4js"]
+atlas = ExtResource("1_og67c")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b133"]
+atlas = ExtResource("2_gp1hk")
+region = Rect2(576, 768, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haq8l"]
+atlas = ExtResource("1_og67c")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmp1f"]
+atlas = ExtResource("1_og67c")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w30im"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd4js")
+}],
+"loop": 1,
+"name": &"Dragoon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b133")
+}],
+"loop": 1,
+"name": &"None",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haq8l")
+}],
+"loop": 1,
+"name": &"Revolver",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmp1f")
+}],
+"loop": 1,
+"name": &"Shotgun",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Gun" type="Node2D" unique_id=1778851338]
+
+[node name="GunSprite" type="AnimatedSprite2D" parent="." unique_id=1372129438]
+sprite_frames = SubResource("SpriteFrames_w30im")
+animation = &"Shotgun"
+
+[node name="ShotMarker" type="Marker2D" parent="." unique_id=808379361]
+position = Vector2(43, 1)
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=121896673]

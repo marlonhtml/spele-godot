@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dhedc842b4coa"]
+
+[ext_resource type="Texture2D" uid="uid://b4xaft7boyky8" path="res://assets/charactersprites/CowboyGuns.png" id="1_p4srl"]
+[ext_resource type="Script" uid="uid://dondlm3ho2pk7" path="res://scripts/gun_v_2.gd" id="2_kxfgm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxfgm"]
+atlas = ExtResource("1_p4srl")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gctyk"]
+atlas = ExtResource("1_p4srl")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrv8a"]
+atlas = ExtResource("1_p4srl")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0oqu"]
+atlas = ExtResource("1_p4srl")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w30im"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxfgm")
+}],
+"loop": 1,
+"name": &"Dragoon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gctyk")
+}],
+"loop": 1,
+"name": &"None",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrv8a")
+}],
+"loop": 1,
+"name": &"Revolver",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0oqu")
+}],
+"loop": 1,
+"name": &"Sawed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gctyk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="GunV2" type="AnimatedSprite2D" unique_id=442397663]
+sprite_frames = SubResource("SpriteFrames_w30im")
+animation = &"Sawed"
+script = ExtResource("2_kxfgm")
+
+[node name="ShotMarker" type="Marker2D" parent="." unique_id=945648358]
+position = Vector2(43, 1)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1394216052]
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=941560713]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

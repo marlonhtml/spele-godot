@@ -233,3 +233,4 @@ position = Vector2(636, 900)
 
 [node name="RightWeaponWindow" parent="." unique_id=103295160 instance=ExtResource("4_35oso")]
 position = Vector2(1280, 900)
+weapon = "right"
