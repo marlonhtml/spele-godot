@@ -21,8 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://dl14pvedtad7b" path="res://scenes/PistolPickup.tscn" id="12_2ku1j"]
 [ext_resource type="PackedScene" uid="uid://bj5r5qtqdpqrs" path="res://scenes/enemy.tscn" id="14_3w4mx"]
 [ext_resource type="Script" uid="uid://b81ldhsmn0vai" path="res://scripts/enemy_spawner.gd" id="14_u068y"]
+[ext_resource type="Script" uid="uid://dc8uwc8ultv11" path="res://scripts/ConcentrationController.gd" id="22_1ooyw"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ooyw"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u068y"]
 texture = ExtResource("3_jvkml")
 texture_region_size = Vector2i(288, 288)
 0:0/0 = 0
@@ -39,7 +40,7 @@ texture_region_size = Vector2i(288, 288)
 11:0/0 = 0
 12:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ai3nx"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ooyw"]
 texture = ExtResource("4_3w4mx")
 texture_region_size = Vector2i(288, 288)
 0:0/0 = 0
@@ -56,7 +57,7 @@ texture_region_size = Vector2i(288, 288)
 11:0/0 = 0
 12:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gqmnx"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ai3nx"]
 texture = ExtResource("5_u068y")
 texture_region_size = Vector2i(288, 288)
 0:0/0 = 0
@@ -275,9 +276,9 @@ sources/6 = SubResource("TileSetAtlasSource_mq0oc")
 sources/7 = SubResource("TileSetAtlasSource_msy1c")
 sources/8 = SubResource("TileSetAtlasSource_7dkav")
 sources/9 = SubResource("TileSetAtlasSource_4niyd")
-sources/0 = SubResource("TileSetAtlasSource_1ooyw")
-sources/1 = SubResource("TileSetAtlasSource_ai3nx")
-sources/2 = SubResource("TileSetAtlasSource_gqmnx")
+sources/0 = SubResource("TileSetAtlasSource_u068y")
+sources/1 = SubResource("TileSetAtlasSource_1ooyw")
+sources/2 = SubResource("TileSetAtlasSource_ai3nx")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3umqw"]
 texture = ExtResource("9_ai3nx")
@@ -516,6 +517,7 @@ target = NodePath("../TestAirish")
 [node name="UI" parent="Camera2D" unique_id=172532410 instance=ExtResource("8_bbk5w")]
 
 [node name="Area2D" parent="." unique_id=564491628 instance=ExtResource("9_conm7")]
+visible = false
 position = Vector2(665, 271)
 collision_mask = 30
 
@@ -524,5 +526,14 @@ position = Vector2(200, -8.999985)
 rotation = 0.6598577
 scale = Vector2(0.4, 0.4)
 
+[node name="ConcentrationController" type="Node" parent="." unique_id=1626207572 node_paths=PackedStringArray("enemy_spawner", "concentration_bar", "power_label", "vignette")]
+script = ExtResource("22_1ooyw")
+enemy_spawner = NodePath("../EnemySpawner")
+concentration_bar = NodePath("../Camera2D/UI/ConcentrationLevel")
+power_label = NodePath("../Camera2D/UI/ConcentrationCountLabel")
+vignette = NodePath("../Camera2D/UI/ConcentrationVignette")
+
 [connection signal="shoot" from="TestAirish" to="BulletManager" method="_on_test_airish_shoot"]
 [connection signal="ready" from="Camera2D" to="Camera2D" method="_on_ready"]
+
+[editable path="Camera2D/UI"]
