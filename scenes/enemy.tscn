@@ -722,7 +722,7 @@ strafe_change_max = 1.2
 pause_chance = 0.25
 fire_cooldown = 0.7
 reaction_time = 0.5
-bullet_damage = 1
+bullet_damage = 45
 aim_spread_deg = 3.0
 
 [node name="Legs" type="AnimatedSprite2D" parent="." unique_id=594452793]

@@ -496,6 +496,7 @@ leg_color = Color(0.02363268, 0.023632707, 0, 1)
 anim_torso = "Irish"
 anim_hair = "Blonde1"
 anim_hat = "Irish"
+hp = 100.0
 speed = 700.0
 
 [node name="BulletManager" type="Node2D" parent="." unique_id=372696312]
