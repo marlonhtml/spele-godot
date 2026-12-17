@@ -42,7 +42,7 @@ func shoot_gun():
 			shoot_timer()
 			
 		if (GlobalControl.gun_left == self or GlobalControl.gun_right == self) and GlobalControl.camera != null:
-			GlobalControl.camera.add_trauma(0.35)
+			GlobalControl.camera.add_trauma(0.25)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

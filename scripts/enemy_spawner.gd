@@ -1,5 +1,7 @@
 extends Node2D
 
+signal enemy_killed
+
 @export var enemy_scene: PackedScene
 @export var spawn_on_start: bool = true
 @export var respawn: bool = true
@@ -80,11 +82,11 @@ func spawn_at(point: Marker2D) -> void:
 		1:
 			enemy.anim_hair = "Balding1"
 		2:
-			enemy.anim_torso = "Blonde1"
+			enemy.anim_head = "Blonde1"
 		3:
-			enemy.anim_torso = "Blonde2"
+			enemy.anim_head = "Blonde2"
 		4:
-			enemy.anim_torso = "Orange1"
+			enemy.anim_head = "Orange1"
 	enemy.anim_hat = "default"
 	match randi_range(0, 8):
 		1:
@@ -104,3 +106,4 @@ func spawn_at(point: Marker2D) -> void:
 
 func _on_enemy_died() -> void:
 	alive -= 1
+	enemy_killed.emit()
