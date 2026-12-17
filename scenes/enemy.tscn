@@ -282,7 +282,7 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_wtq4b"]
 resource_name = "Death"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

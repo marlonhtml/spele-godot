@@ -4,6 +4,10 @@
 [ext_resource type="FontFile" uid="uid://4xx0hw0j4120" path="res://assets/fonts/8-bit-limit.r-brk.ttf" id="2_35oso"]
 [ext_resource type="Texture2D" uid="uid://kpdwhvlsv3js" path="res://assets/UI/HPBar(1).png" id="2_lo20r"]
 [ext_resource type="PackedScene" uid="uid://8s0drc4cwjwi" path="res://scenes/healthbar/WeaponWindow.tscn" id="4_35oso"]
+[ext_resource type="Shader" uid="uid://ou8or66p7xdc" path="res://scenes/healthbar/ui.gdshader" id="4_iu4s6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35oso"]
+bg_color = Color(0.22352941, 0.23921569, 0.24705882, 0.78039217)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_35oso"]
 atlas = ExtResource("2_lo20r")
@@ -14,21 +18,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_35oso")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gyng"]
-atlas = ExtResource("2_lo20r")
-region = Rect2(972, 0, 972, 972)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_peodp"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4gyng")
 }],
 "loop": 1,
 "name": &"default",
@@ -74,6 +63,27 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_natik")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_woiyg"]
+shader = ExtResource("4_iu4s6")
+shader_parameter/strength = 0.0
+shader_parameter/inner_radius = 0.35
+shader_parameter/outer_radius = 0.85
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gyng"]
+atlas = ExtResource("2_lo20r")
+region = Rect2(972, 0, 972, 972)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_peodp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gyng")
 }],
 "loop": 1,
 "name": &"default",
@@ -135,17 +145,26 @@ offset_right = 1127.2
 offset_bottom = 171.40001
 scale = Vector2(0.8, 1.2)
 
+[node name="ConcentrationLevel" type="ProgressBar" parent="." unique_id=244581526]
+offset_left = 282.0
+offset_top = 244.0
+offset_right = 506.0
+offset_bottom = 305.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_35oso")
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="ConcentrationLevel" unique_id=1862031758]
+
+[node name="DamageBar" type="ProgressBar" parent="ConcentrationLevel" unique_id=2063195637]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+show_percentage = false
+
 [node name="HealthFrame" type="AnimatedSprite2D" parent="." unique_id=991769498]
 position = Vector2(960.2, 150.40001)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_w30im")
-
-[node name="ConcentrationLevel" type="AnimatedSprite2D" parent="." unique_id=1766645850]
-modulate = Color(0.72, 0.72, 0.72, 1)
-position = Vector2(284.2, 274.40002)
-scale = Vector2(0.4, 0.4)
-sprite_frames = SubResource("SpriteFrames_peodp")
-offset = Vector2(273, 0)
 
 [node name="ConcentrationFrame" type="AnimatedSprite2D" parent="." unique_id=1853875576]
 position = Vector2(394.2, 276.40002)
@@ -183,6 +202,16 @@ theme_override_font_sizes/font_size = 45
 text = "95"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ConcentrationVignette" type="ColorRect" parent="." unique_id=2094768235]
+z_index = 10
+material = SubResource("ShaderMaterial_woiyg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="BravadoLevel" type="AnimatedSprite2D" parent="." unique_id=1539865678]
 modulate = Color(1, 0.8745098, 0.5411765, 1)
