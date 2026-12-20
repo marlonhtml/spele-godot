@@ -446,6 +446,17 @@ parsed_collision_mask = 4294967041
 source_geometry_mode = 1
 agent_radius = 100.0
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r030d"]
+distance = -9.300018
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_c2fln"]
+distance = -43.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tamin"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2astu"]
+distance = -822.0
+
 [node name="Level1" type="Node2D" unique_id=2041550464]
 y_sort_enabled = true
 script = ExtResource("1_6sh32")
@@ -531,6 +542,28 @@ enemy_spawner = NodePath("../EnemySpawner")
 concentration_bar = NodePath("../Camera2D/UI/ConcentrationLevel")
 power_label = NodePath("../Camera2D/UI/ConcentrationCountLabel")
 vignette = NodePath("../Camera2D/UI/ConcentrationVignette")
+
+[node name="MapBounds" type="StaticBody2D" parent="." unique_id=1301307960]
+
+[node name="Bottom" type="CollisionShape2D" parent="MapBounds" unique_id=1550314965]
+position = Vector2(0.99999994, 4314)
+scale = Vector2(10, 10)
+shape = SubResource("WorldBoundaryShape2D_r030d")
+
+[node name="Left" type="CollisionShape2D" parent="MapBounds" unique_id=942550254]
+position = Vector2(-5800, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_c2fln")
+
+[node name="Top" type="CollisionShape2D" parent="MapBounds" unique_id=1993370192]
+position = Vector2(0, -4350)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_tamin")
+
+[node name="Right" type="CollisionShape2D" parent="MapBounds" unique_id=1403824044]
+position = Vector2(5000, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_2astu")
 
 [connection signal="shoot" from="TestAirish" to="BulletManager" method="_on_test_airish_shoot"]
 [connection signal="ready" from="Camera2D" to="Camera2D" method="_on_ready"]
