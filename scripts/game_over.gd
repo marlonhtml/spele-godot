@@ -12,5 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_texture_button_pressed() -> void:
+	var current_level = get_tree().current_scene.scene_file_path
+
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/level1.tscn")
+	get_tree().change_scene_to_file(current_level)

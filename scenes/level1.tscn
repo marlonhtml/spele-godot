@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://bj5r5qtqdpqrs" path="res://scenes/enemy.tscn" id="14_3w4mx"]
 [ext_resource type="Script" uid="uid://b81ldhsmn0vai" path="res://scripts/enemy_spawner.gd" id="14_u068y"]
 [ext_resource type="Script" uid="uid://dc8uwc8ultv11" path="res://scripts/ConcentrationController.gd" id="22_1ooyw"]
+[ext_resource type="Script" uid="uid://c1vchv1nwncqc" path="res://scripts/exit_marker.gd" id="23_ai3nx"]
+[ext_resource type="PackedScene" uid="uid://d2mdu0eok31hx" path="res://scenes/level2.tscn" id="24_phfsf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u068y"]
 texture = ExtResource("3_jvkml")
@@ -457,6 +459,8 @@ distance = -43.0
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2astu"]
 distance = -822.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_woiyg"]
+
 [node name="Level1" type="Node2D" unique_id=2041550464]
 y_sort_enabled = true
 script = ExtResource("1_6sh32")
@@ -483,13 +487,15 @@ tile_set = SubResource("TileSet_tamin")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=165604190]
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=1038805852]
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1038805852 node_paths=PackedStringArray("exit_marker")]
 script = ExtResource("14_u068y")
 enemy_scene = ExtResource("14_3w4mx")
 respawn_delay = 5.0
 max_alive = 10
 min_distance_from_player = 400.0
 patrol_radius = 700.0
+kill_goal = 1
+exit_marker = NodePath("../ExitMarker")
 
 [node name="Marker2D" type="Marker2D" parent="EnemySpawner" unique_id=1077881195]
 position = Vector2(4049, 2653)
@@ -566,7 +572,19 @@ position = Vector2(5000, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_2astu")
 
+[node name="ExitMarker" type="Area2D" parent="." unique_id=274227427]
+position = Vector2(-3038, 1583)
+scale = Vector2(12.064526, 4.624633)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("23_ai3nx")
+next_level = ExtResource("24_phfsf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitMarker" unique_id=564538278]
+shape = SubResource("CircleShape2D_woiyg")
+
 [connection signal="shoot" from="TestAirish" to="BulletManager" method="_on_test_airish_shoot"]
 [connection signal="ready" from="Camera2D" to="Camera2D" method="_on_ready"]
+[connection signal="body_entered" from="ExitMarker" to="ExitMarker" method="_on_body_entered"]
 
 [editable path="Camera2D/UI"]

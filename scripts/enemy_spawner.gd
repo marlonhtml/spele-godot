@@ -10,6 +10,16 @@ signal enemy_killed
 @export var min_distance_from_player: float = 600.0
 @export var patrol_radius: float = 1200.0
 
+@export_group("Level Objective")
+@export var kill_goal: int = 10
+@export var exit_marker: Area2D
+
+signal level_cleared
+
+var kills: int = 0
+var level_completed: bool = false
+var respawn_timer: Timer
+
 var rng = RandomNumberGenerator.new()
 
 var alive: int = 0
@@ -35,14 +45,16 @@ func _ready() -> void:
 			spawn_at(point)
 
 	if respawn:
-		var timer := Timer.new()
-		timer.wait_time = respawn_delay
-		timer.autostart = true
-		timer.timeout.connect(_on_respawn_timer_timeout)
-		add_child(timer)
+		respawn_timer = Timer.new()
+		respawn_timer.wait_time = respawn_delay
+		respawn_timer.autostart = true
+		respawn_timer.timeout.connect(_on_respawn_timer_timeout)
+		add_child(respawn_timer)
 
 
 func _on_respawn_timer_timeout() -> void:
+	if level_completed:
+		return
 	if alive >= max_alive:
 		return
 	var point := pick_spawn_point()
@@ -106,4 +118,22 @@ func spawn_at(point: Marker2D) -> void:
 
 func _on_enemy_died() -> void:
 	alive -= 1
+
+	if level_completed:
+		return
+
+	kills += 1
 	enemy_killed.emit()
+	print("Kills: ", kills, " / ", kill_goal)
+
+	if kills >= kill_goal:
+		kills = kill_goal
+		level_completed = true
+		if respawn_timer != null:
+			respawn_timer.stop()
+
+		level_cleared.emit()
+		if exit_marker != null:
+			exit_marker.activate()
+			
+		print("LEVEL COMPLETED!")
