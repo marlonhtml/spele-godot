@@ -34,6 +34,11 @@ var enemy_target = null
 @export var hp = 40.0
 @export var hp_max = 100.0
 
+# slow hp regen after a few s without damage
+@export var regen_delay = 10.0
+@export var regen_per_second = 1.0
+var time_since_damage = 0.0
+
 @export var effects = {
 	"alive": -1.0,
 	"immobile": 0.0,
@@ -76,7 +81,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-		
+
+	regen(delta)
+
 	if controller != 0: GlobalControl.get_input()
 
 	upper_body.look_at(get_global_mouse_position())
@@ -114,17 +121,32 @@ func death_anim():
 	var game_over = preload("res://scenes/game_over.tscn").instantiate()
 	get_tree().current_scene.add_child(game_over)
 	get_tree().paused = true
+	Audio.died()
 
 func take_damage(damage:int):
 	if is_dead:
 		return
 		
+	time_since_damage = 0.0
 	hp = clamp(hp - damage, 0, hp_max)
 	healthbar.change_health(-damage)
-	
+	if hp > 0:
+		Audio.hurt(hp / hp_max)
+
 	if hp == 0:
 		death_anim()
 		die()
+
+
+func regen(delta: float) -> void:
+	time_since_damage += delta
+	var target = hp_max * Audio.LOW_HP
+	if time_since_damage < regen_delay or hp >= target:
+		return
+	var old_hp = hp
+	hp = minf(hp + regen_per_second * delta, target)
+	healthbar.change_health(hp - old_hp)
+	Audio.set_hp(hp / hp_max)
 
 
 func _on_shot_timer_timeout() -> void:

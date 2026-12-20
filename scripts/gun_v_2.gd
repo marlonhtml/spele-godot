@@ -24,6 +24,7 @@ func _ready() -> void:
 func reload():
 	$ReloadTimer.wait_time = reload_time
 	$ReloadTimer.start()
+	Audio.play_at("reload", global_position)
 
 func shoot_timer():
 	shooting = 1
@@ -35,7 +36,10 @@ func shoot_gun():
 		print("shoot")
 		var dir = (get_global_mouse_position() - global_position).normalized()
 		shoot.emit($ShotMarker.global_position, dir)
+		Audio.play_at("shot", global_position)
 		current_ammo -= 1
+		if current_ammo == 1:
+			Audio.play_at("lastbullet", global_position)
 		if current_ammo <= 0:
 			reload()
 		else:
@@ -43,6 +47,8 @@ func shoot_gun():
 			
 		if (GlobalControl.gun_left == self or GlobalControl.gun_right == self) and GlobalControl.camera != null:
 			GlobalControl.camera.add_trauma(0.25)
+	elif current_ammo <= 0:
+		Audio.play_at("dryfire", global_position)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

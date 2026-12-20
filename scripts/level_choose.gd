@@ -4,6 +4,7 @@ var button_type = null
 
 func _on_mission_1_pressed() -> void:
 	button_type = "mission1"
+	Audio.play_ui("mission")
 	$Fade_transition.show()
 	$Fade_transition/Fade_timer.start()
 	$Fade_transition/AnimationPlayer.play("fade_in")
@@ -11,6 +12,7 @@ func _on_mission_1_pressed() -> void:
 
 func _on_mission_2_pressed() -> void:
 	button_type = "mission2"
+	Audio.play_ui("mission")
 	$Fade_transition.show()
 	$Fade_transition/Fade_timer.start()
 	$Fade_transition/AnimationPlayer.play("fade_in")
