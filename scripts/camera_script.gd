@@ -36,11 +36,10 @@ func _process(delta: float) -> void:
 	
 	
 func shake():
-	print("shake")
 	var amount = pow(trauma, trauma_power)
-	rotation = max_roll * amount * randi_range(-1, 1)
-	offset.x = max_offset.x * amount * randi_range(-1, 1)
-	offset.y = max_offset.y * amount * randi_range(-1, 1)
+	rotation = max_roll * amount * randf_range(-1.0, 1.0)
+	offset.x = max_offset.x * amount * randf_range(-1.0, 1.0)
+	offset.y = max_offset.y * amount * randf_range(-1.0, 1.0)
 
 
 

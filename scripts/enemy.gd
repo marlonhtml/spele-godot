@@ -171,6 +171,7 @@ func start_attack(target: Node2D) -> void:
 	lost_timer = 0.0
 	last_known_pos = player.global_position
 	fire_timer = max(fire_timer, reaction_time)
+	Audio.music.fight_on(self)
 	print("Player detected!")
 
 
@@ -261,6 +262,7 @@ func lose_player() -> void:
 		choose_patrol_target()
 	else:
 		navigation_agent.target_position = last_known_pos
+	Audio.music.fight_off(self)
 	print("Player lost!")
 
 
@@ -272,6 +274,7 @@ func shoot(dir: Vector2) -> void:
 		spread *= moving_spread_mult
 	dir = dir.rotated(deg_to_rad(randf_range(-spread, spread)))
 	bullet_manager.spawn_bullet(global_position + dir * muzzle_offset, dir, team, bullet_damage)
+	Audio.enemy_shot(global_position)
 
 
 func has_line_of_sight(target: Node2D) -> bool:
@@ -318,6 +321,8 @@ func die() -> void:
 	else:
 		get_parent().move_child.call_deferred(self, 0)
 	death_anim()
+	Audio.play("kill")
+	Audio.music.fight_off(self)
 	died.emit()
 	print("Enemy died")
 

@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dbg1t1uppkhrc" path="res://assets/buttons/Exit_pressed.png" id="6_rcqid"]
 [ext_resource type="Texture2D" uid="uid://clu137cg1o5we" path="res://assets/charactersprites/game_name.png" id="7_1ajci"]
 [ext_resource type="PackedScene" uid="uid://cl5kdewkmn66m" path="res://fade_transition.tscn" id="8_7b55j"]
+[ext_resource type="Texture2D" uid="uid://dj063rxa1bdnc" path="res://assets/buttons/Settings_default.png" id="9_setn"]
+[ext_resource type="Texture2D" uid="uid://lxis5684g6jp" path="res://assets/buttons/Settings_hover.png" id="10_seth"]
 
 [node name="Main Menu" type="Node2D" unique_id=1323281785]
 script = ExtResource("1_tbmy8")
@@ -35,11 +37,20 @@ texture_hover = ExtResource("4_lgwnu")
 [node name="Exit" type="TextureButton" parent="Button manager" unique_id=516986304]
 layout_mode = 0
 offset_left = 1093.0
-offset_top = 689.0
+offset_top = 849.0
 offset_right = 1306.0
-offset_bottom = 798.0
+offset_bottom = 958.0
 texture_normal = ExtResource("5_flqon")
 texture_hover = ExtResource("6_rcqid")
+
+[node name="Settings" type="TextureButton" parent="Button manager" unique_id=999737290]
+layout_mode = 0
+offset_left = 1093.0
+offset_top = 676.0
+offset_right = 1551.0
+offset_bottom = 801.0
+texture_normal = ExtResource("9_setn")
+texture_hover = ExtResource("10_seth")
 
 [node name="Game name" type="TextureRect" parent="." unique_id=1519538663]
 offset_left = 492.0
@@ -60,4 +71,5 @@ offset_bottom = 1119.0
 
 [connection signal="pressed" from="Button manager/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Button manager/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Button manager/Settings" to="." method="_on_settings_pressed"]
 [connection signal="timeout" from="Fade_transition/Fade_timer" to="." method="_on_fade_timer_timeout"]
